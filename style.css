@@ -23,7 +23,9 @@ body {
 }
 
 /* ---------- header ---------- */
-header { text-align: center; padding: 28px 16px 18px; }
+header { text-align: center; padding: 28px 16px 18px; position: relative; }
+header .reset { position: absolute; top: 14px; right: 14px; opacity: .7; }
+header .reset:hover { opacity: 1; border-color: var(--ember); color: #f0a48f; }
 h1 {
   font-family: var(--serif); font-weight: 400; font-size: 34px; margin: 0;
   color: var(--gold); letter-spacing: 6px; text-transform: uppercase;
@@ -169,6 +171,8 @@ summary:hover { color: var(--gold); }
 
 @media (max-width: 520px) {
   h1 { font-size: 26px; letter-spacing: 4px; }
+  header { padding-top: 52px; }
   nav button { font-size: 13px; letter-spacing: 1.5px; }
   .card { padding: 16px; }
 }
+h1 .edition { display: block; font-size: 13px; letter-spacing: 5px; color: var(--muted); margin-top: 4px; }

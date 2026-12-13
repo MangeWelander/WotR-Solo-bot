@@ -14,12 +14,37 @@
       north: { name: 'The North', war: false },
       rohan: { name: 'Rohan', war: false },
     },
+    // Fellowship location. Each group is one AI stage (0 = far from Mordor … 4 = on the Mordor Track);
+    // the AI only uses the stage, the region name is for you. Names follow the 2nd ed. board –
+    // fix or add any that differ from your map.
     zones: [
-      'Rivendell / Eriador',
-      'Misty Mountains / Moria',
-      'Lórien / Anduin / Rohan',
-      'Emyn Muil / Dead Marshes',
-      'Mordor Track',
+      { label: 'Eriador & the North-west', regions: [
+        'Rivendell', 'Fords of Bruinen', 'Trollshaws', 'Ettenmoors', 'Weather Hills', 'Bree', 'Buckland',
+        'Old Forest', 'The Shire', 'South Downs', 'North Downs', 'Arnor', 'Evendim', 'Angmar', 'Mount Gram',
+        'Tower Hills', 'Grey Havens', 'Harlindon', 'Forlindon', 'Ered Luin', 'North Ered Luin',
+        'Cardolan', 'Minhiriath', 'Tharbad', 'Enedwaith', 'Andrast', 'Drúwaith Iaur',
+      ] },
+      { label: 'Misty Mountains & the North', regions: [
+        'Hollin', 'Moria', 'Dimrill Dale', 'Mount Gundabad', 'Eagles\' Eyrie', 'Carrock', 'Old Ford',
+        'Gladden Fields', 'North Anduin Vale', 'Grey Mountains', 'Withered Heath', 'Dale', 'Erebor',
+        'Iron Hills', 'Woodland Realm', 'Northern Mirkwood', 'Western Mirkwood', 'Old Forest Road',
+        'Narrows of the Forest', 'North Dunland', 'South Dunland', 'Gap of Rohan', 'Orthanc',
+      ] },
+      { label: 'Lórien, Anduin & Rohan', regions: [
+        'Lórien', 'Parth Celebrant', 'Western Brown Lands', 'Eastern Brown Lands', 'Dol Guldur',
+        'Southern Mirkwood', 'Fangorn', 'Fords of Isen', 'Helm\'s Deep', 'Westemnet', 'Eastemnet',
+        'Edoras', 'Folde', 'Druadan Forest', 'Vale of the Celduin', 'Vale of the Carnen',
+        'Northern Rhovanion', 'Southern Rhovanion', 'North Rhûn', 'South Rhûn', 'East Rhûn',
+        'Northern Dorwinion', 'Southern Dorwinion',
+      ] },
+      { label: 'Approaches to Mordor & Gondor', regions: [
+        'Emyn Muil', 'Dead Marshes', 'Dagorlad', 'Noman Lands', 'Morannon', 'Ash Mountains',
+        'North Ithilien', 'South Ithilien', 'Osgiliath', 'Minas Tirith', 'Lossarnach', 'Pelargir',
+        'Lebennin', 'Lamedon', 'Erech', 'Dol Amroth', 'Ethir Anduin', 'Anfalas', 'Harondor',
+        'Minas Morgul', 'Gorgoroth', 'Barad-dûr', 'Nurn', 'Cirith Ungol',
+        'Near Harad', 'Far Harad', 'Umbar', 'Khand',
+      ] },
+      { label: 'Mordor', regions: ['On the Mordor Track'] },
     ],
     // A front = one Shadow army + a chain of targets (strongholds 2 VP, cities 1 VP).
     // dist = moves left until the army is adjacent to the target (1 = adjacent).

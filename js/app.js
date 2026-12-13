@@ -13,7 +13,7 @@
       minions: { saruman: false, witchking: false, mouth: false },
       nations: clone(D.nations), fpNations: clone(D.fpNations),
       vp: { shadow: 0, fp: 0 },
-      fellowship: { zone: 0, progress: 0, corruption: 0, revealed: false, companions: 7, movesThisTurn: 0 },
+      fellowship: { zone: 0, region: 'Rivendell', progress: 0, corruption: 0, revealed: false, companions: 7, movesThisTurn: 0 },
       hunt: { allocated: 0, eyes: 0 }, huntDecision: null, huntRoll: null,
       pool: [], rolled: [], manual: [], used: 0, sugg: null, excluded: [],
       fronts: clone(D.fronts), hand: { char: 0, strat: 0 },
@@ -86,7 +86,16 @@
     return `<select data-path="${path}" ${num ? 'data-num="1"' : ''}>` +
       options.map(([val, lab]) => `<option value="${val}" ${val == v ? 'selected' : ''}>${esc(lab)}</option>`).join('') + '</select>';
   }
-  const zoneSelect = () => select('fellowship.zone', D.zones.map((z, i) => [i, z]));
+  // Grouped region list; picking a region also sets the AI stage (fellowship.zone).
+  function zoneSelect() {
+    const f = S.fellowship;
+    const cur = f.region || D.zones[f.zone].regions[0];
+    return '<select data-path="fellowship.region">' + D.zones.map((z) =>
+      `<optgroup label="${esc(z.label)}">` + z.regions.map((r) =>
+        `<option value="${esc(r)}" ${r === cur ? 'selected' : ''}>${esc(r)}</option>`).join('') + '</optgroup>').join('') +
+      '</select>';
+  }
+  const stageOf = (region) => Math.max(0, D.zones.findIndex((z) => z.regions.includes(region)));
 
   function fellowshipFields() {
     return field('Where is the Fellowship?', zoneSelect()) +
@@ -446,6 +455,7 @@
       else if (S.phase === 'actions' && !S.used) beginRoll();
       return;
     }
+    if (path === 'fellowship.region') S.fellowship.zone = stageOf(S.fellowship.region);
     if (!/^(battle|hunt|settings|ui)/.test(path)) { S.sugg = null; S.excluded = []; }
     if (/^fronts\.\d+\.ti$/.test(path)) { const f = S.fronts[+path.split('.')[1]]; f.siege = false; }
     if (/^(vp|fellowship\.corruption)/.test(path)) { if (!S.ring) S.over = null; checkVictory(); }
